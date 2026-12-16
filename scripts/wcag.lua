@@ -94,6 +94,23 @@ function M.situations(variant)
     { "comment on cursorline", p.comment, p.cursorline, "secondary" },
     { "punctuation on cursorline", p.muted, p.cursorline, "secondary" },
 
+    -- Quickfix window: the selected line applies QuickFixLine (= cursorline
+    -- tint) under every qf syntax span, so all qf fgs must clear WCAG there.
+    { "qfFileName on cursorline", p.info, p.cursorline, "body" },
+    { "qfLineNr on cursorline", p.linenr, p.cursorline, "secondary" },
+    { "qfText on cursorline", p.fg, p.cursorline, "body" },
+    { "qfError on cursorline", p.danger, p.cursorline, "body" },
+    { "qfWarning on cursorline", p.warn, p.cursorline, "body" },
+    { "qfInfo on cursorline", p.info, p.cursorline, "body" },
+    { "qfNote on cursorline", p.hint, p.cursorline, "body" },
+    { "qfFileName on bg", p.info, p.bg, "body" },
+    { "qfLineNr on bg", p.linenr, p.bg, "secondary" },
+    { "qfText on bg", p.fg, p.bg, "body" },
+    { "qfError on bg", p.danger, p.bg, "body" },
+    { "qfWarning on bg", p.warn, p.bg, "body" },
+    { "qfInfo on bg", p.info, p.bg, "body" },
+    { "qfNote on bg", p.hint, p.bg, "body" },
+
     -- Overlays that replace fg
     { "Visual text on selection", p.selection_fg, p.selection, "body" },
     { "VisualNOS text on inactive selection", p.selection_fg, p.inactive_selection, "body" },

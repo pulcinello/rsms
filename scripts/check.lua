@@ -199,6 +199,17 @@ for _, variant in ipairs({ "dark", "bright" }) do
   check(tag("DiagnosticInfo"), fg_of("DiagnosticInfo") == p.info)
   check(tag("DiagnosticHint"), fg_of("DiagnosticHint") == p.hint)
   check(tag("DiagnosticOk"), fg_of("DiagnosticOk") == p.ok)
+  check(tag("QuickFixLine bg"), bg_of("QuickFixLine") == p.cursorline)
+  check(tag("qfFileName fg"), fg_of("qfFileName") == p.info)
+  check(tag("qfLineNr fg"), fg_of("qfLineNr") == p.linenr)
+  check(tag("qfText fg"), fg_of("qfText") == p.fg)
+  check(tag("qfError fg"), fg_of("qfError") == p.danger)
+  check(tag("qfWarning fg"), fg_of("qfWarning") == p.warn)
+  check(tag("qfInfo fg"), fg_of("qfInfo") == p.info)
+  check(tag("qfNote fg"), fg_of("qfNote") == p.hint)
+  for _, group in ipairs({ "qfFileName", "qfLineNr", "qfText", "qfError", "qfWarning", "qfInfo", "qfNote" }) do
+    check(tag(group .. " is fg-only"), bg_of(group) == nil)
+  end
   check(tag("SpellBad sp"), sp_of("SpellBad") == p.spell_bad)
   check(tag("Error fg"), fg_of("Error") == p.bg)
   check(tag("Error bg"), bg_of("Error") == p.danger)

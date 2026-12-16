@@ -141,6 +141,18 @@ function M.apply(variant, config)
 
   set("QuickFixLine", { bg = p.cursorline })
 
+  -- Quickfix surfaces. On the selected line QuickFixLine/CursorLine is the
+  -- background under every syntax span, so every qf fg must clear WCAG
+  -- against the cursorline tint as well as p.bg. qfError must be fg-only: the
+  -- legacy Error chip's p.bg fg becomes invisible once the chip bg is covered.
+  set("qfFileName", { fg = p.info })
+  set("qfLineNr", { fg = p.linenr })
+  set("qfText", { fg = p.fg })
+  set("qfError", { fg = p.danger })
+  set("qfWarning", { fg = p.warn })
+  set("qfInfo", { fg = p.info })
+  set("qfNote", { fg = p.hint })
+
   ----------------------------------------------------------------
   -- Diffs
   ----------------------------------------------------------------
